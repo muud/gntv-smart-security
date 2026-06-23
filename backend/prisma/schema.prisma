@@ -1,0 +1,181 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  HR_MANAGER
+  DEPARTMENT_MANAGER
+  EMPLOYEE
+  SECURITY_OFFICER
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  ABSENT
+  ON_LEAVE
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AccessStatus {
+  GRANTED
+  DENIED
+}
+
+model User {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  passwordHash  String
+  role          Role          @default(EMPLOYEE)
+  employee      Employee?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  auditLogs     AuditLog[]
+}
+
+model Department {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  employees   Employee[]
+  createdAt   DateTime   @default(now())
+}
+
+model Shift {
+  id          String     @id @default(uuid())
+  name        String     @unique // e.g., "Morning Shift", "Night Shift"
+  startTime   String     // "09:00"
+  endTime     String     // "18:00"
+  gracePeriod Int        @default(15) // in minutes
+  employees   Employee[]
+  createdAt   DateTime   @default(now())
+}
+
+model Employee {
+  id             String          @id @default(uuid())
+  userId         String          @unique
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName      String
+  lastName       String
+  employeeCode   String          @unique // e.g., GNTV-10023
+  departmentId   String
+  department     Department      @relation(fields: [departmentId], references: [id])
+  shiftId        String?
+  shift          Shift?          @relation(fields: [shiftId], references: [id])
+  leaveBalance   Int             @default(30)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  attendanceLogs AttendanceLog[]
+  accessLogs     AccessLog[]
+  leaveRequests  LeaveRequest[]
+  devices        Device[]
+}
+
+model Device {
+  id          String   @id @default(uuid())
+  employeeId  String
+  employee    Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  fingerprint String   @unique
+  deviceName  String?  // e.g. "iPhone 15", "Chrome macOS"
+  isTrusted   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model QRSession {
+  id         String   @id @default(uuid())
+  token      String   @unique // hashed/encrypted representation
+  locationId String
+  expiresAt  DateTime
+  isUsed     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model AttendanceLog {
+  id               String           @id @default(uuid())
+  employeeId       String
+  employee         Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date             DateTime         // only yyyy-mm-dd
+  checkIn          DateTime
+  checkOut         DateTime?
+  status           AttendanceStatus @default(PRESENT)
+  lateMinutes      Int              @default(0)
+  overtimeMin      Int              @default(0)
+  deviceFingerprint String?
+  latitude         Float?
+  longitude        Float?
+  createdAt        DateTime         @default(now())
+  snapshotId       String?          @unique
+  snapshot         CCTVSnapshot?    @relation(fields: [snapshotId], references: [id], onDelete: SetNull)
+  
+  @@unique([employeeId, date])
+}
+
+model CCTVCamera {
+  id          String          @id @default(uuid())
+  name        String          @unique // e.g. "Main entrance", "Studio Wide"
+  rtspUrl     String          
+  location    String          // e.g. "Lobby", "Studio A"
+  isOnline    Boolean         @default(true)
+  snapshots   CCTVSnapshot[]
+  createdAt   DateTime        @default(now())
+}
+
+model CCTVSnapshot {
+  id            String         @id @default(uuid())
+  cameraId      String
+  camera        CCTVCamera     @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  imagePath     String         // base64 url or file path
+  attendanceLog AttendanceLog?
+  createdAt     DateTime       @default(now())
+}
+
+model AccessLog {
+  id         String       @id @default(uuid())
+  employeeId String
+  employee   Employee     @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  areaName   String       // e.g. "Server Room", "Studio"
+  status     AccessStatus @default(GRANTED)
+  reason     String?      // e.g. "Unauthorized Department", "Invalid Signature"
+  createdAt  DateTime     @default(now())
+}
+
+model LeaveRequest {
+  id          String      @id @default(uuid())
+  employeeId  String
+  employee    Employee    @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  startDate   DateTime
+  endDate     DateTime
+  reason      String
+  status      LeaveStatus @default(PENDING)
+  approvedBy  String?     // manager/HR user id
+  createdAt   DateTime    @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String   // e.g., "LOGIN", "QR_ROTATE", "ATTENDANCE_SCAN_FAILED"
+  details    String   // descriptive JSON or text
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+}
+
+model SecurityAlert {
+  id          String   @id @default(uuid())
+  type        String   // e.g. "DEVICE_MISMATCH", "GEOFENCE_VIOLATION", "REPLAY_ATTEMPT"
+  severity    String   // "LOW", "MEDIUM", "HIGH"
+  details     String
+  isResolved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

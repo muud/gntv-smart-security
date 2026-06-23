@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const adminController_1 = require("./adminController");
+const authMiddleware_1 = require("../auth/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/dashboard', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'HR_MANAGER', 'SECURITY_OFFICER']), adminController_1.getDashboardStats);
+router.get('/employees', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'HR_MANAGER']), adminController_1.getEmployees);
+router.get('/alerts', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'SECURITY_OFFICER']), adminController_1.getSecurityAlerts);
+router.patch('/alerts/:id/resolve', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'SECURITY_OFFICER']), adminController_1.resolveSecurityAlert);
+router.get('/reports/export', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'HR_MANAGER']), adminController_1.exportReport);
+exports.default = router;

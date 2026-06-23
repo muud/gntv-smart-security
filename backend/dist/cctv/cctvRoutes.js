@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cctvController_1 = require("./cctvController");
+const authMiddleware_1 = require("../auth/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/cameras', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'SECURITY_OFFICER', 'HR_MANAGER']), cctvController_1.getCameras);
+router.get('/snapshots', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'SECURITY_OFFICER', 'HR_MANAGER']), cctvController_1.getSnapshots);
+router.post('/add', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN']), cctvController_1.addCamera);
+router.post('/snapshot/trigger', authMiddleware_1.authenticateJWT, (0, authMiddleware_1.requireRole)(['SUPER_ADMIN', 'SECURITY_OFFICER']), cctvController_1.triggerManualSnapshot);
+exports.default = router;

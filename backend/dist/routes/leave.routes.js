@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const leave_controller_1 = require("../controllers/leave.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.post('/', auth_1.authenticateJWT, leave_controller_1.createRequest);
+router.get('/', auth_1.authenticateJWT, leave_controller_1.getRequests);
+router.patch('/:id', auth_1.authenticateJWT, (0, auth_1.requireRole)(['SUPER_ADMIN', 'HR_MANAGER', 'DEPARTMENT_MANAGER']), leave_controller_1.updateRequest);
+exports.default = router;

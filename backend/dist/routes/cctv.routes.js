@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cctv_controller_1 = require("../controllers/cctv.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get('/cameras', auth_1.authenticateJWT, cctv_controller_1.getCameras);
+router.get('/snapshots', auth_1.authenticateJWT, cctv_controller_1.getSnapshots);
+router.post('/snapshot', auth_1.authenticateJWT, cctv_controller_1.triggerManualSnapshot);
+exports.default = router;

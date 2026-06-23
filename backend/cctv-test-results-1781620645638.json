@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-06-16T14:37:25.638Z",
+  "results": [
+    {
+      "cameraId": 1,
+      "cameraName": "Camera 1: Main entrance",
+      "location": "ENTRANCE",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_1_emp_GNTV-001_1781620630533.jpg"
+      },
+      "overallStatus": "PASS"
+    },
+    {
+      "cameraId": 2,
+      "cameraName": "Camera 2: Studio wide view",
+      "location": "STUDIO",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_2_emp_GNTV-001_1781620633560.jpg"
+      },
+      "overallStatus": "PASS"
+    },
+    {
+      "cameraId": 3,
+      "cameraName": "Camera 1: Main Entrance",
+      "location": "ENTRANCE",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_3_emp_GNTV-001_1781620636574.jpg"
+      },
+      "overallStatus": "PASS"
+    },
+    {
+      "cameraId": 4,
+      "cameraName": "Camera 2: Studio Wide View",
+      "location": "STUDIO",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_4_emp_GNTV-001_1781620639586.jpg"
+      },
+      "overallStatus": "PASS"
+    },
+    {
+      "cameraId": 5,
+      "cameraName": "Camera 3: Server Room",
+      "location": "SERVER_ROOM",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_5_emp_GNTV-001_1781620642601.jpg"
+      },
+      "overallStatus": "PASS"
+    },
+    {
+      "cameraId": 6,
+      "cameraName": "Camera 4: Lobby",
+      "location": "Lobby",
+      "rtspUrl": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+      "tests": {
+        "portReachable": false,
+        "snapshotCaptured": true,
+        "snapshotFileExists": true,
+        "snapshotSavedToDB": true,
+        "snapshotPath": "/snapshots/cam_6_emp_GNTV-001_1781620645616.jpg"
+      },
+      "overallStatus": "PASS"
+    }
+  ]
+}

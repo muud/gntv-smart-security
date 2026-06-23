@@ -1,0 +1,304 @@
+{
+  "timestamp": "2026-06-16T16:00:32.906Z",
+  "passed": 44,
+  "failed": 0,
+  "total": 44,
+  "passRate": 100,
+  "durationMs": 1641,
+  "results": [
+    {
+      "suite": "Health Check",
+      "test": "API is reachable",
+      "passed": true,
+      "message": "Status: OK",
+      "status": 200,
+      "responseTime": 16
+    },
+    {
+      "suite": "Auth",
+      "test": "Super Admin login succeeds",
+      "passed": true,
+      "message": "Token received",
+      "status": 200,
+      "responseTime": 78
+    },
+    {
+      "suite": "Auth",
+      "test": "HR Manager login succeeds",
+      "passed": true,
+      "message": "Token received",
+      "status": 200
+    },
+    {
+      "suite": "Auth",
+      "test": "Security Officer login succeeds",
+      "passed": true,
+      "message": "Token received",
+      "status": 200
+    },
+    {
+      "suite": "Auth",
+      "test": "Employee login succeeds",
+      "passed": true,
+      "message": "Token received",
+      "status": 200
+    },
+    {
+      "suite": "Auth",
+      "test": "Wrong password is rejected",
+      "passed": true,
+      "message": "Status 401 — Invalid email or password",
+      "status": 401
+    },
+    {
+      "suite": "Auth",
+      "test": "Unknown email is rejected",
+      "passed": true,
+      "message": "Status 401 — Invalid email or password",
+      "status": 401
+    },
+    {
+      "suite": "Auth",
+      "test": "Inactive employee login is blocked",
+      "passed": true,
+      "message": "Status 403 — Employee account is inactive. Please contact HR",
+      "status": 403
+    },
+    {
+      "suite": "Auth",
+      "test": "Expired/invalid JWT is rejected",
+      "passed": true,
+      "message": "Status 403 — Invalid or expired authentication token",
+      "status": 403
+    },
+    {
+      "suite": "Auth",
+      "test": "Request without token is rejected (401)",
+      "passed": true,
+      "message": "Status 401 — Access token missing or malformed",
+      "status": 401
+    },
+    {
+      "suite": "QR",
+      "test": "Active QR session exists in database",
+      "passed": true,
+      "message": "Token found: 3066563b342ca3c4ffa20f5302733c..."
+    },
+    {
+      "suite": "QR",
+      "test": "Employee login for QR test",
+      "passed": true,
+      "message": "Logged in"
+    },
+    {
+      "suite": "QR",
+      "test": "Invalid QR code is rejected",
+      "passed": true,
+      "message": "Msg: \"Invalid or unregistered QR code session\"",
+      "status": 400,
+      "responseTime": 5
+    },
+    {
+      "suite": "QR",
+      "test": "Expired QR is rejected",
+      "passed": true,
+      "message": "Msg: \"QR code session is no longer active\"",
+      "status": 400
+    },
+    {
+      "suite": "QR",
+      "test": "Geofence violation is rejected",
+      "passed": true,
+      "message": "Msg: \"Geofencing verification failed. You are 9096m away from GNTV premises (maximum allowed: 50m)\"",
+      "status": 400
+    },
+    {
+      "suite": "QR",
+      "test": "Missing GPS is rejected",
+      "passed": true,
+      "message": "Msg: \"GPS location coordinates are required for check-in verification\"",
+      "status": 400
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Super Admin can access dashboard",
+      "passed": true,
+      "message": "Status 200",
+      "status": 200
+    },
+    {
+      "suite": "AuthZ",
+      "test": "HR Manager can access employee list",
+      "passed": true,
+      "message": "Status 200",
+      "status": 200
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Employee cannot access admin dashboard (403)",
+      "passed": true,
+      "message": "Status 403 — Access denied: insufficient permissions",
+      "status": 403
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Employee cannot access employee list (403)",
+      "passed": true,
+      "message": "Status 403",
+      "status": 403
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Security Officer can view security alerts",
+      "passed": true,
+      "message": "Status 200",
+      "status": 200
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Security Officer can view CCTV cameras",
+      "passed": true,
+      "message": "Status 200",
+      "status": 200
+    },
+    {
+      "suite": "AuthZ",
+      "test": "CCTV camera list requires authentication",
+      "passed": true,
+      "message": "Status 403 — route responds",
+      "status": 403
+    },
+    {
+      "suite": "AuthZ",
+      "test": "Unauthenticated request to admin dashboard is rejected (401)",
+      "passed": true,
+      "message": "Status 401",
+      "status": 401
+    },
+    {
+      "suite": "CCTV",
+      "test": "Can fetch camera list",
+      "passed": true,
+      "message": "Cameras found: 6",
+      "status": 200,
+      "responseTime": 2
+    },
+    {
+      "suite": "CCTV",
+      "test": "At least one camera is active in database",
+      "passed": true,
+      "message": "Active camera found"
+    },
+    {
+      "suite": "CCTV",
+      "test": "Can fetch snapshot list",
+      "passed": true,
+      "message": "Snapshots found: 16",
+      "status": 200
+    },
+    {
+      "suite": "CCTV",
+      "test": "Manual snapshot trigger responds",
+      "passed": true,
+      "message": "Status 200 — Frame captured successfully",
+      "status": 200,
+      "responseTime": 6
+    },
+    {
+      "suite": "CCTV",
+      "test": "Snapshot path returned in response",
+      "passed": true,
+      "message": "Path: /snapshots/cam_3_emp_GNTV-001_1781625632143.jpg"
+    },
+    {
+      "suite": "CCTV",
+      "test": "Snapshot reference saved to database",
+      "passed": true,
+      "message": "Latest: /snapshots/cam_3_emp_GNTV-001_1781625632143.jpg"
+    },
+    {
+      "suite": "Perf",
+      "test": "10 concurrent requests all succeed",
+      "passed": true,
+      "message": "All OK"
+    },
+    {
+      "suite": "Perf",
+      "test": "Average response time under 500ms",
+      "passed": true,
+      "message": "Avg: 3ms, Max: 4ms, Total: 5ms"
+    },
+    {
+      "suite": "Perf",
+      "test": "10 concurrent logins processed",
+      "passed": true,
+      "message": "10/10 succeeded, avg 548ms, total 604ms"
+    },
+    {
+      "suite": "Perf",
+      "test": "Login avg response time under 2000ms",
+      "passed": true,
+      "message": "Avg: 548ms"
+    },
+    {
+      "suite": "Errors",
+      "test": "Unknown endpoint returns 404",
+      "passed": true,
+      "message": "Status 404"
+    },
+    {
+      "suite": "Errors",
+      "test": "Attendance scan without QR ID returns 400",
+      "passed": true,
+      "message": "Status 400 — \"QR Session ID is required\""
+    },
+    {
+      "suite": "Errors",
+      "test": "Login without credentials returns 400",
+      "passed": true,
+      "message": "Status 400 — \"Email and password are required\""
+    },
+    {
+      "suite": "Errors",
+      "test": "Resolving non-existent alert returns 404",
+      "passed": true,
+      "message": "Status 404"
+    },
+    {
+      "suite": "DB",
+      "test": "Employees table has records",
+      "passed": true,
+      "message": "9 employees"
+    },
+    {
+      "suite": "DB",
+      "test": "All required roles present in DB",
+      "passed": true,
+      "message": "Roles found: SECURITY_OFFICER, SUPER_ADMIN, EMPLOYEE, HR_MANAGER"
+    },
+    {
+      "suite": "DB",
+      "test": "CCTV cameras seeded",
+      "passed": true,
+      "message": "6 cameras"
+    },
+    {
+      "suite": "DB",
+      "test": "QR sessions table is accessible",
+      "passed": true,
+      "message": "778 QR sessions"
+    },
+    {
+      "suite": "DB",
+      "test": "No duplicate employee emails",
+      "passed": true,
+      "message": "All emails unique"
+    },
+    {
+      "suite": "DB",
+      "test": "Audit logs table is accessible",
+      "passed": true,
+      "message": "104 audit entries"
+    }
+  ]
+}
